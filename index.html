@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEIC 轉 JPG 轉換器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>HEIC 轉 JPG 轉換器</h1>
+        <p class="description">輕鬆將 HEIC/HEIF 格式的照片轉換成 JPG 格式</p>
+
+        <div class="upload-area" id="uploadArea">
+            <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <p>點擊或拖曳 HEIC 檔案至此處</p>
+            <p class="file-info">支援多檔案上傳</p>
+            <input type="file" id="fileInput" accept=".heic,.heif" multiple hidden>
+        </div>
+
+        <div id="progressArea" class="progress-area hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">處理中...</p>
+        </div>
+
+        <div id="resultsArea" class="results-area hidden">
+            <h2>轉換結果</h2>
+            <div id="resultsList" class="results-list"></div>
+            <button id="downloadAllBtn" class="btn btn-primary">下載全部</button>
+            <button id="resetBtn" class="btn btn-secondary">重新上傳</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
